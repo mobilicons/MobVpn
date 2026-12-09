@@ -2,7 +2,6 @@ enum VpnEngine {
   lantern,
   foxy,
   tor,
-  ether,
 }
 
 extension VpnEngineInfo on VpnEngine {
@@ -14,8 +13,6 @@ extension VpnEngineInfo on VpnEngine {
         return 'Foxy';
       case VpnEngine.tor:
         return 'Tor';
-      case VpnEngine.ether:
-        return 'Ether';
     }
   }
 
@@ -27,8 +24,6 @@ extension VpnEngineInfo on VpnEngine {
         return 'اتصال از طریق سرویس Foxy';
       case VpnEngine.tor:
         return 'اتصال از طریق شبکه Tor';
-      case VpnEngine.ether:
-        return 'اتصال از طریق موتور Ether';
     }
   }
 }

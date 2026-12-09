@@ -1,59 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import 'home_screen.dart';
-import 'servers_screen.dart';
-import 'settings_screen.dart';
+import 'providers/vpn_provider.dart';
+import 'screens/main_navigation_screen.dart';
 
-class MainNavigationScreen extends StatefulWidget {
-  const MainNavigationScreen({super.key});
-
-  @override
-  State<MainNavigationScreen> createState() =>
-      _MainNavigationScreenState();
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const MobVpnApp());
 }
 
-class _MainNavigationScreenState
-    extends State<MainNavigationScreen> {
-  int selectedIndex = 0;
-
-  final List<Widget> pages = const [
-    HomeScreen(),
-    ServersScreen(),
-    SettingsScreen(),
-  ];
+class MobVpnApp extends StatelessWidget {
+  const MobVpnApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF080D18),
-      body: IndexedStack(
-        index: selectedIndex,
-        children: pages,
-      ),
-      bottomNavigationBar: NavigationBar(
-        backgroundColor: const Color(0xFF111C30),
-        indicatorColor: const Color(0xFF168BFF).withOpacity(0.25),
-        selectedIndex: selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() {
-            selectedIndex = index;
-          });
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'خانه',
+    return ChangeNotifierProvider(
+      create: (_) => VpnProvider(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'MobVpn',
+        theme: ThemeData(
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: const Color(0xFF080D18),
+          colorScheme: const ColorScheme.dark(
+            primary: Color(0xFF168BFF),
+            secondary: Color(0xFF42B7FF),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.public),
-            label: 'سرورها',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            label: 'تنظیمات',
-          ),
-        ],
+        ),
+        home: const Directionality(
+          textDirection: TextDirection.rtl,
+          child: MainNavigationScreen(),
+        ),
       ),
     );
   }
